@@ -1,0 +1,15 @@
+class Solution(object):
+    def longestCommonPrefix(self, strs):
+        answer = ""
+        first = strs[0]
+
+        for i in range(len(first)):
+            letter = first[i]
+
+            for word in strs:
+                if i == len(word) or word[i] != letter:
+                    return answer
+
+            answer = answer + letter
+
+        return answer
